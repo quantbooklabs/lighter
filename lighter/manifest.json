@@ -1,0 +1,11 @@
+{
+    "name": "Lighter",
+    "author": "Quantbook",
+    "itemType": "service",
+    "category": "connectors",
+    "version": "0.1.0",
+    "protocol": "1.1",
+    "summary": "Streams market data and manages orders, positions, and equity on Lighter (zkLighter).",
+    "description": "Exchange connector for Lighter (zkLighter). Streams market data and manages orders/positions/account equity for one or more accounts, relaying everything to the Quantbook server over its /ws protocol. Config covers venue URLs, per-market scale factors, slippage, and single- vs multi-account credentials.",
+    "venues": ["Lighter"]
+}

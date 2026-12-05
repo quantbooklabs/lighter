@@ -1,0 +1,77 @@
+# Lighter connector configuration.
+# Copy to config.yml and fill in your credentials.
+
+# Use mainnet URLs for production:
+#   lighter_rest_url: https://mainnet.zklighter.elliot.ai
+#   lighter_ws_url: wss://mainnet.zklighter.elliot.ai/stream
+lighter_rest_url: https://testnet.zklighter.elliot.ai
+lighter_ws_url: wss://testnet.zklighter.elliot.ai/stream
+
+# Name is this service's globally-unique identity — must match the
+# service's own name ("lighter"). Sent as X-Service-Name when
+# connecting, and stamped as the Source on outbound envelopes. Falls back to
+# the process's working directory name if omitted, but should be set
+# explicitly. venue defaults to this value when omitted — set venue only if
+# it must differ from this service's own identity.
+name: lighter
+
+# market_index and scale factors come from GET /api/v1/orderBooks (match by
+# symbol, not by the index below — testnet has been reset/reseeded before,
+# which reassigns market_id and breaks subscriptions: the WS server rejects a
+# stale market_index with an "Invalid Channel" error, logged as
+# "lighter_ws: server error: ...").
+#   base_scale  = 10 ^ size_decimals
+#   price_scale = 10 ^ price_decimals
+markets:
+    - market_index: 4095 # ETH perp
+      symbol: ETH-USDC
+      base_scale: 10000
+      price_scale: 100
+    - market_index: 4096 # BTC perp
+      symbol: BTC-USDC
+      base_scale: 100000
+      price_scale: 10
+
+quantbook_ws_url: ws://localhost:8080/ws
+# Required if the Quantbook server has MASTER_PASSWORD set. Generate one in the
+# Explorer's "API Keys" panel. QUANTBOOK_API_KEY env var overrides this if set.
+# quantbook_api_key: ""
+reconnect_base_ms: 500
+reconnect_max_ms: 30000
+
+# How often market data is published to the Quantbook server (milliseconds).
+publish_interval_ms: 200
+
+# Slippage cap for market orders as a fraction, e.g. 0.005 = 0.5%.
+market_order_slippage_pct: 0.005
+
+# Price levels per side in each book snapshot. Match to ladder row count / 2.
+book_depth: 25
+
+# Optional. How long (seconds) this service's durable account snapshots are
+# kept, overriding the Quantbook server's account_ttl_seconds. Leave unset to
+# use the server-wide value.
+# account_ttl_seconds: 2592000
+
+# Single-account shorthand — omit 'accounts' and set these top-level fields.
+# LIGHTER_PRIVATE_KEY env var overrides private_key_hex.
+account_index: 1
+api_key_index: 0
+# account_address is optional and display-only (Lighter's signing/query calls
+# are keyed by account_index, not address) — shown in the Explorer's Accounts
+# tab instead of the bare numeric index when set.
+account_address: "0xYOUR_L1_WALLET_ADDRESS"
+private_key_hex: "0xYOUR_L2_API_PRIVATE_KEY_HEX"
+
+# Multi-account — set 'accounts' to override the single-account shorthand above.
+# accounts:
+#   - account_id: "lit1"
+#     account_index: 1
+#     api_key_index: 0
+#     account_address: "0xFIRST_L1_WALLET_ADDRESS"
+#     private_key_hex: "0xFIRST_L2_API_PRIVATE_KEY_HEX"
+#   - account_id: "lit2"
+#     account_index: 2
+#     api_key_index: 0
+#     account_address: "0xSECOND_L1_WALLET_ADDRESS"
+#     private_key_hex: "0xSECOND_L2_API_PRIVATE_KEY_HEX"
